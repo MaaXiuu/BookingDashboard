@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="StayWatch guest check-in dashboard. Fictional, offline simulation.">
+<title>StayWatch · Check-in dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4l8 7v9H4v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 13.5 2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>StayWatch</div>
+    <div class="top-actions"><span class="demo"><i></i> Demo mode</span><button id="reset" class="button">↺ &nbsp;Reset demo</button></div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><div class="property-label">HOST DASHBOARD</div><h1 id="title">Check-in overview</h1><p>See who’s arriving, send instructions and follow up before check-in.</p></div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 330 170" fill="none"><circle cx="225" cy="82" r="47"/><circle cx="225" cy="82" r="68"/><circle cx="225" cy="82" r="91"/><circle cx="225" cy="82" r="115"/><path class="art-icon" d="M207 80l18-15 18 15v19h-36V80Zm11 5 5 5 9-10"/><circle class="art-dot" cx="154" cy="137" r="4"/><circle class="art-dot" cx="282" cy="46" r="3"/></svg></div>
+  </section>
+  <div id="feedback" role="status" class="feedback"></div>
+  <div class="layout">
+    <section class="panel reservations" aria-labelledby="upcoming">
+      <header class="panel-head"><div><h2 id="upcoming">Upcoming reservations</h2><p>Arrivals shown in Malaysia time (MYT)</p></div><span id="total" class="count"></span></header>
+      <div id="bookings" class="bookings"></div>
+    </section>
+    <aside class="side">
+      <section class="panel attention" aria-labelledby="attention"><header class="panel-head"><div><h2 id="attention">Needs attention</h2><p>Guests who need host follow-up</p></div><span id="alert-count" class="count amber"></span></header><div id="alerts" class="alerts"></div></section>
+      <section class="panel" aria-labelledby="instructions">
+        <header class="panel-head"><div><h2 id="instructions">Check-in instructions</h2><p>One editable template per property</p></div></header>
+        <form id="template-form">
+          <label for="property">Property</label><select id="property"></select>
+          <label for="template">Message template</label><textarea id="template" rows="4" maxlength="320" required></textarea>
+          <p class="form-help">Use <code>{guest}</code> and <code>{property}</code> to personalize. Saved text applies to future attempts.</p>
+          <button class="button" type="submit">Save template</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+  <footer><span>StayWatch · Fictional reservations</span><span>Simulation only · No guest messages or live OTA connections</span></footer>
+</main>
+<template id="booking-card">
+  <article class="booking">
+    <div class="booking-main"><span class="avatar" aria-hidden="true"></span><div class="guest"><h3></h3><p></p></div><span class="state"></span></div>
+    <dl><div><dt>Arrival</dt><dd class="arrival"></dd></div><div><dt>Assigned host</dt><dd class="host"></dd></div></dl>
+    <div class="booking-actions"><button class="button primary send">Send demo instruction</button><div class="host-actions"><button class="button confirm">Guest confirmed</button><button class="button help">Needs help</button></div></div>
+    <details><summary>Message preview</summary><p class="message"></p></details>
+  </article>
+</template>
+<dialog id="follow-up-dialog" aria-labelledby="follow-up-title">
+  <header class="channel-head">
+    <div><h2 id="follow-up-title">Guest follow-up</h2><p id="channel-expiry"></p></div>
+    <button id="close-view" class="button" type="button">Done</button>
+  </header>
+  <p id="channel-notice" class="channel-notice">Simulation only. No real guest is contacted.</p>
+  <div id="channel-messages" class="channel-messages" role="log" aria-label="Follow-up conversation"></div>
+  <form id="follow-up-form">
+    <label for="channel-role">Preview as</label>
+    <select id="channel-role"><option value="host">Host</option><option value="guest">Demo guest</option></select>
+    <p id="channel-role-help" class="form-help">For this booking, use the host follow-up route shown above to contact the real guest.</p>
+    <label for="channel-message">Message</label>
+    <textarea id="channel-message" required maxlength="320" rows="2" placeholder="Write a short check-in note"></textarea>
+    <div class="channel-actions">
+      <button class="button primary" type="submit">Send demo message</button>
+      <button id="end-channel" class="button" type="button">End channel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
+
+
